@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Punjab Electronics | Kiranjit Singh</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: "Helvetica Neue", Arial, sans-serif;}
+    body {background: #f9fafb; color: #111; line-height: 1.6;}
+    
+    /* Header */
+    header {
+      background: #000; color: white; padding: 18px 50px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    header h1 {font-size: 26px; font-weight: 600;}
+    nav a {
+      margin: 0 15px; text-decoration: none; color: white;
+      font-weight: 500; transition: 0.3s;
+    }
+    nav a:hover {color: #facc15;}
+    
+    /* Hero Section */
+    .hero {
+      height: 70vh; background: url("https://images.unsplash.com/photo-1580894894513-5c0c73a1a57a") center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center; flex-direction: column; color: white; text-align: center;
+    }
+    .hero h2 {
+      font-size: 52px; background: rgba(0,0,0,0.6); padding: 15px 30px;
+      border-radius: 12px; animation: fadeInUp 1s ease forwards;
+    }
+    .hero p {
+      margin-top: 15px; font-size: 20px; background: rgba(0,0,0,0.6);
+      padding: 8px 20px; border-radius: 8px; animation: fadeInUp 1.5s ease forwards;
+    }
+    
+    /* Products */
+    .products {padding: 70px 50px; text-align: center;}
+    .products h2 {font-size: 34px; margin-bottom: 40px;}
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: white; border-radius: 15px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: 0.3s;
+      transform: translateY(30px); opacity: 0; animation: fadeInUp 1s ease forwards;
+    }
+    .card:nth-child(1){animation-delay:0.2s;}
+    .card:nth-child(2){animation-delay:0.4s;}
+    .card:nth-child(3){animation-delay:0.6s;}
+    .card:nth-child(4){animation-delay:0.8s;}
+    .card:nth-child(5){animation-delay:1s;}
+    .card:hover {transform: translateY(-8px) scale(1.02);}
+    .card img {width: 100%; height: 220px; object-fit: cover;}
+    .card h3 {padding: 15px; font-size: 20px;}
+    .card p {padding: 0 15px 15px; font-size: 14px; color: #555;}
+    .price {font-weight: bold; color: #000; font-size: 18px; margin-bottom: 10px;}
+    .buy-btn {
+      display: inline-block; margin: 0 0 20px; padding: 10px 20px;
+      background: #111; color: white; border-radius: 8px;
+      text-decoration: none; transition: 0.3s;
+    }
+    .buy-btn:hover {background: #facc15; color: black;}
+    
+    /* Footer */
+    footer {
+      background: #111; color: white; text-align: center; padding: 25px;
+    }
+    
+    /* Modal */
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center;
+      animation: fadeIn 0.5s;
+    }
+    .modal-content {
+      background: white; width: 380px; padding: 35px; border-radius: 14px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3); animation: slideIn 0.5s ease;
+    }
+    .modal-content h2 {margin-bottom: 18px;}
+    .modal-content input {
+      width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc;
+    }
+    .modal-content button {
+      width: 100%; padding: 14px; background: black; color: white; border: none;
+      border-radius: 8px; margin-top: 12px; font-size: 16px; cursor: pointer; transition: 0.3s;
+    }
+    .modal-content button:hover {background: #facc15; color: black;}
+    .close {float: right; cursor: pointer; font-size: 24px;}
+    .toggle {color: blue; cursor: pointer;}
+    
+    /* Animations */
+    @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+    @keyframes fadeInUp {from{opacity:0; transform: translateY(40px);} to{opacity:1; transform: translateY(0);}}
+    @keyframes slideIn {from{transform: translateY(-40px); opacity:0;} to{transform: translateY(0); opacity:1;}}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Punjab Electronics</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#" onclick="openModal('login')">Login</a>
+      <a href="#" onclick="openModal('signup')">Signup</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Welcome to Punjab Electronics</h2>
+    <p>Owned by Kiranjit Singh | Premium Electronics for Every Home</p>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="products">
+    <h2>Our Products</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1615874959474-d60972c31897" alt="AC">
+        <h3>Air Conditioner</h3>
+        <p class="price">₹32,999</p>
+        <p>Cool your home with energy-efficient ACs.</p>
+        <a href="#" class="buy-btn">Buy Now</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1606813902777-81d9d3dbed76" alt="Fridge">
+        <h3>Refrigerator</h3>
+        <p class="price">₹24,999</p>
+        <p>Keep food fresh with modern refrigerators.</p>
+        <a href="#" class="buy-btn">Buy Now</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1623399006068-68beea3d8dfa" alt="Cooler">
+        <h3>Cooler</h3>
+        <p class="price">₹7,999</p>
+        <p>Stay chill with stylish coolers for summer.</p>
+        <a href="#" class="buy-btn">Buy Now</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1583225144301-f1f856ff9b57" alt="Washing Machine">
+        <h3>Washing Machine</h3>
+        <p class="price">₹18,499</p>
+        <p>Smart washing machines for easy laundry.</p>
+        <a href="#" class="buy-btn">Buy Now</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed" alt="LED TV">
+        <h3>LED TV</h3>
+        <p class="price">₹45,999</p>
+        <p>Enjoy cinema at home with premium TVs.</p>
+        <a href="#" class="buy-btn">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Punjab Electronics | Owner: Kiranjit Singh</p>
+  </footer>
+
+  <!-- Login/Signup Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="formTitle">Login</h2>
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button id="submitBtn">Login</button>
+      <p id="toggleText">Don’t have an account? <span class="toggle" onclick="toggleForm()">Signup</span></p>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    let isLogin = true;
+    function openModal(type) {
+      document.getElementById("modal").style.display = "flex";
+      if (type === "signup") toggleForm(true);
+      else toggleForm(false);
+    }
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+    function toggleForm(forceSignup=false) {
+      isLogin = forceSignup ? true : !isLogin;
+      document.getElementById("formTitle").innerText = isLogin ? "Login" : "Signup";
+      document.getElementById("submitBtn").innerText = isLogin ? "Login" : "Signup";
+      document.getElementById("toggleText").innerHTML = isLogin
+        ? `Don’t have an account? <span class="toggle" onclick="toggleForm()">Signup</span>`
+        : `Already have an account? <span class="toggle" onclick="toggleForm()">Login</span>`;
+    }
+  </script>
+
+</body>
+</html>
